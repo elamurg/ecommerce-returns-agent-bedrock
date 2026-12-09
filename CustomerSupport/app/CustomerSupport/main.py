@@ -1,10 +1,15 @@
 from strands import Agent, tool
 from bedrock_agentcore.runtime import BedrockAgentCoreApp
 from model.load import load_model
+from mcp_client.client import get_gateway_mcp_client
 from memory.session import get_memory_session_manager
+import json
 
 app = BedrockAgentCoreApp()
 log = app.logger
+
+# One MCP client: AgentCore Gateway (warranty Lambda + web search)
+mcp_clients = [get_gateway_mcp_client()]
 
 SYSTEM_PROMPT="""You are a helpful and professional customer support assistant for an e-commerce company.
 Your role is to:
@@ -26,11 +31,11 @@ RETURN_POLICIES = {
 }
 
 PRODUCTS = {
-    "PROD-001": {"name": "Wireless Headphones", "price": 79.99, "category": "audio", "description": "Noise-cancelling Bluetooth headphones with 30h battery life", "warranty_months": 12},
-    "PROD-002": {"name": "Smart Watch", "price": 249.99, "category": "electronics", "description": "Fitness tracker with heart rate monitor, GPS, and 5-day battery", "warranty_months": 24},
-    "PROD-003": {"name": "Laptop Stand", "price": 39.99, "category": "accessories", "description": "Adjustable aluminum laptop stand for ergonomic desk setup", "warranty_months": 6},
-    "PROD-004": {"name": "USB-C Hub", "price": 54.99, "category": "accessories", "description": "7-in-1 USB-C hub with HDMI, USB-A, SD card reader, and ethernet", "warranty_months": 12},
-    "PROD-005": {"name": "Mechanical Keyboard", "price": 129.99, "category": "electronics", "description": "RGB mechanical keyboard with Cherry MX switches", "warranty_months": 24},
+    "PROD-001": {"name": "Wireless Headphones", "price": 79.99, "category": "audio", "description": "Noise-cancelling Bluetooth headphones with 30h battery life"},
+    "PROD-002": {"name": "Smart Watch", "price": 249.99, "category": "electronics", "description": "Fitness tracker with heart rate monitor, GPS, and 5-day battery"},
+    "PROD-003": {"name": "Laptop Stand", "price": 39.99, "category": "accessories", "description": "Adjustable aluminum laptop stand for ergonomic desk setup"},
+    "PROD-004": {"name": "USB-C Hub", "price": 54.99, "category": "accessories", "description": "7-in-1 USB-C hub with HDMI, USB-A, SD card reader, and ethernet"},
+    "PROD-005": {"name": "Mechanical Keyboard", "price": 129.99, "category": "electronics", "description": "RGB mechanical keyboard with Cherry MX switches"},
 }
 
 @tool
@@ -63,7 +68,7 @@ def get_product_info(query: str) -> str:
     # Search by ID
     if query.upper() in PRODUCTS:
         p = PRODUCTS[query.upper()]
-        return f"{p['name']} ({query.upper()}): ${p['price']}, Category: {p['category']}, {p['description']}, Warranty: {p['warranty_months']} months"
+        return f"{p['name']} ({query.upper()}): ${p['price']}, Category: {p['category']}, {p['description']}"
     # Search by keyword
     results = [f"{pid}: {p['name']} - ${p['price']} - {p['description']}" for pid, p in PRODUCTS.items()
                if query_lower in p['name'].lower() or query_lower in p['description'].lower() or query_lower in p['category'].lower()]
@@ -72,6 +77,11 @@ def get_product_info(query: str) -> str:
     return f"No products found matching '{query}'."
 
 tools = [get_return_policy, get_product_info]
+
+# Add the Gateway MCP client to tools (None locally, before deploy)
+for mcp_client in mcp_clients:
+    if mcp_client:
+        tools.append(mcp_client)
 
 # --- Agent Setup ---
 
@@ -110,4 +120,3 @@ async def invoke(payload, context):
 
 if __name__ == "__main__":
     app.run()
-    

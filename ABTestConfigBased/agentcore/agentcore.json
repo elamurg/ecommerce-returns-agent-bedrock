@@ -1,0 +1,25 @@
+{
+  "name": "ABTestConfigBased",
+  "version": 2,
+  "managedBy": "CDK",
+  "runtimes": [
+    {
+      "name": "ABTestRuntime",
+      "build": "CodeZip",
+      "entrypoint": "main.py",
+      "codeLocation": "app/ABTestRuntime",
+      "runtimeVersion": "PYTHON_3_14",
+      "platformVersion": "V2",
+      "protocol": "HTTP"
+    }
+  ],
+  "memories": [],
+  "knowledgeBases": [],
+  "credentials": [],
+  "evaluators": [],
+  "onlineEvalConfigs": [],
+  "agentCoreGateways": [],
+  "policyEngines": [],
+  "configBundles": [],
+  "harnesses": []
+}

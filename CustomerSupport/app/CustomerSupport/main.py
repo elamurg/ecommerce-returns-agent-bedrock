@@ -47,13 +47,10 @@ PRODUCTS = {
 
 @tool
 def get_return_policy(product_category: str) -> str:
-    """Get return policy information for a specific product category.
+    """Get return policy information for a specific product category. The product_category parameter accepts "electronics", "accessories", or "audio". Each category has distinct return windows, conditions, and refund types. Returns a text summary including the return window (in days), item condition requirements, and refund/replacement terms. Often useful alongside warranty checks when users report defective items or want to initiate returns.
 
     Args:
-        product_category: Product category (e.g., 'electronics', 'accessories', 'audio')
-
-    Returns:
-        Formatted return policy details including timeframes and conditions
+        product_category: Product category - "electronics", "accessories", or "audio"
     """
     category = product_category.lower()
     if category in RETURN_POLICIES:
@@ -63,13 +60,10 @@ def get_return_policy(product_category: str) -> str:
 
 @tool
 def get_product_info(query: str) -> str:
-    """Search for product information by name, ID, or keyword.
+    """Search for product information by name, ID (e.g. PROD-001), or keyword. Use short product names or IDs for best results. Returns product ID, name, price, and feature description in format "PROD-XXX: Name - $price - features". The returned product ID can be used with other tools like warranty checks. Can be called in parallel with return policy lookups to handle multi-part requests efficiently.
 
     Args:
-        query: Product name, ID (e.g., 'PROD-001'), or search keyword
-
-    Returns:
-        Product details including name, price, category, and description
+        query: Product name, ID (e.g. PROD-001), or search keyword
     """
     query_lower = query.lower()
     # Search by ID

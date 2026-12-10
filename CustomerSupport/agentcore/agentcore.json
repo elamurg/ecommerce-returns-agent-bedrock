@@ -48,7 +48,18 @@
     }
   ],
   "knowledgeBases": [],
-  "credentials": [],
+  "credentials": [
+    {
+      "authorizerType": "OAuthCredentialProvider",
+      "name": "gateway-egress-oauth",
+      "vendor": "CustomOauth2",
+      "clientId": "2i61vl21aa6m5or95hc67m95ad",
+      "discoveryUrl": "https://cognito-idp.us-west-2.amazonaws.com/us-west-2_O7nH6driT/.well-known/openid-configuration",
+      "scopes": [
+        "default-m2m-resource-server-1bf05500/read"
+      ]
+    }
+  ],
   "evaluators": [],
   "onlineEvalConfigs": [
     {
@@ -150,5 +161,10 @@
     }
   ],
   "configBundles": [],
-  "harnesses": []
+  "harnesses": [
+    {
+      "name": "OrderResearch",
+      "path": "app/OrderResearch"
+    }
+  ]
 }

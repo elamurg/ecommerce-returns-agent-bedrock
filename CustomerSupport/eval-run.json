@@ -1,0 +1,139 @@
+{
+  "sessionsRequested": 3,
+  "sessionsEvaluated": 3,
+  "results": [
+    {
+      "evaluatorArn": "arn:aws:bedrock-agentcore:::evaluator/Builtin.Correctness",
+      "evaluatorId": "Builtin.Correctness",
+      "evaluatorName": "Builtin.Correctness",
+      "context": {
+        "spanContext": {
+          "sessionId": "97fc42a5-bb5e-4cf8-be32-7acd165f4fe5",
+          "traceId": "6b1abae650fd6b3614a7c5873622a492"
+        }
+      },
+      "explanation": "The tool result states: Window 30 days, Condition: original packaging required, must be unused or defective, Refund: full refund to original payment method. The assistant's response accurately restates all these points: 30-day window, original packaging, unused or defective condition, and full refund to original payment method. No factual errors or hallucinations are present, and the response addresses the user's question about electronics return policy. It also offers further help, which is a reasonable addition. All claims match the tool output exactly.",
+      "value": 1,
+      "label": "Perfectly Correct",
+      "tokenUsage": {
+        "inputTokens": 878,
+        "outputTokens": 121,
+        "totalTokens": 999
+      }
+    },
+    {
+      "evaluatorArn": "arn:aws:bedrock-agentcore:::evaluator/Builtin.Correctness",
+      "evaluatorId": "Builtin.Correctness",
+      "evaluatorName": "Builtin.Correctness",
+      "context": {
+        "spanContext": {
+          "sessionId": "5cd6970e-4d73-4cbb-8d2f-08cdb8a48d1f",
+          "traceId": "6b1ad26a2872727a35d53c60014a68cf"
+        }
+      },
+      "explanation": "The assistant's response accurately reflects the tool outputs: price $249.99, features (fitness tracker, heart rate monitor, GPS, 5-day battery), warranty 24 months, status active, expiration January 15, 2028. All these details match the tool results exactly. No factual errors or hallucinations are present. The response is complete and correctly addresses the user's question about price and warranty.",
+      "value": 1,
+      "label": "Perfectly Correct",
+      "tokenUsage": {
+        "inputTokens": 1056,
+        "outputTokens": 98,
+        "totalTokens": 1154
+      }
+    },
+    {
+      "evaluatorArn": "arn:aws:bedrock-agentcore:::evaluator/Builtin.Correctness",
+      "evaluatorId": "Builtin.Correctness",
+      "evaluatorName": "Builtin.Correctness",
+      "context": {
+        "spanContext": {
+          "sessionId": "5cd6970e-4d73-4cbb-8d2f-08cdb8a48d1f",
+          "traceId": "6b1ad273378a280661dd2ead785ad835"
+        }
+      },
+      "explanation": "The assistant accurately relays the return policy details from the tool output: 30-day window, full refund within 15 days, defective items only (replacement) after 15 days. It then applies this to the user's situation: bought 'last week' (within 15 days) and headphones are defective (not working). The conclusion that the user is within the full refund window and also qualifies as defective is consistent with the policy text. There is a minor logical tension: the policy states 'Condition: Defective items only after 15 days, Refund: Full refund within 15 days, replacement after' - this could be interpreted as within 15 days you get a full refund regardless of condition, and after 15 days only defective items are eligible for replacement. The assistant's interpretation that the user both qualifies for full refund (since within 15 days) and separately also qualifies as defective is a reasonable reading, not a factual error that misleads. The core policy facts presented are correct and no hallucinated information appears. This counts as perfectly correct since no factual claim contradicts the tool output.",
+      "value": 1,
+      "label": "Perfectly Correct",
+      "tokenUsage": {
+        "inputTokens": 1376,
+        "outputTokens": 239,
+        "totalTokens": 1615
+      }
+    },
+    {
+      "evaluatorArn": "arn:aws:bedrock-agentcore:::evaluator/Builtin.Correctness",
+      "evaluatorId": "Builtin.Correctness",
+      "evaluatorName": "Builtin.Correctness",
+      "context": {
+        "spanContext": {
+          "sessionId": "5cd6970e-4d73-4cbb-8d2f-08cdb8a48d1f",
+          "traceId": "6b1ad278015192fd1250b0b97c81a2c1"
+        }
+      },
+      "explanation": "The assistant accurately reports the tool output: Wireless Headphones (PROD-001), 12-month warranty, active status, expiring March 1, 2027. All these figures match the tool_result exactly. The additional comment about coverage alongside the return window is a reasonable inference and not factually incorrect. No hallucinated or contradicted information is present.",
+      "value": 1,
+      "label": "Perfectly Correct",
+      "tokenUsage": {
+        "inputTokens": 1659,
+        "outputTokens": 89,
+        "totalTokens": 1748
+      }
+    },
+    {
+      "evaluatorArn": "arn:aws:bedrock-agentcore:::evaluator/Builtin.Correctness",
+      "evaluatorId": "Builtin.Correctness",
+      "evaluatorName": "Builtin.Correctness",
+      "context": {
+        "spanContext": {
+          "sessionId": "5cd6970e-4d73-4cbb-8d2f-08cdb8a48d1f",
+          "traceId": "6b1ad27c4118b07a243c8db73423a2d1"
+        }
+      },
+      "explanation": "The assistant accurately reports the tool results: USB-C Hub price $54.99, return policy for accessories (14-day window, must be unused/original packaging, store credit or exchange refund), and warranty info (12 months, active, expires June 20, 2027). All these match the tool outputs exactly. The assistant also adds a reasonable caveat about category classification, which is a transparent assumption rather than a factual error. It doesn't claim anything false. The follow-up question about purchase date and condition is appropriate and doesn't introduce inaccuracies. No factual errors are present; all details align with the tool results provided in the context.",
+      "value": 1,
+      "label": "Perfectly Correct",
+      "tokenUsage": {
+        "inputTokens": 2340,
+        "outputTokens": 144,
+        "totalTokens": 2484
+      }
+    },
+    {
+      "evaluatorArn": "arn:aws:bedrock-agentcore:::evaluator/Builtin.Correctness",
+      "evaluatorId": "Builtin.Correctness",
+      "evaluatorName": "Builtin.Correctness",
+      "context": {
+        "spanContext": {
+          "sessionId": "5cd6970e-4d73-4cbb-8d2f-08cdb8a48d1f",
+          "traceId": "6b1ad284429bcf051927f3905a1a9370"
+        }
+      },
+      "explanation": "The assistant lists its capabilities: product info lookup, return policy lookup, warranty checks, and web search. The first three are accurate and consistent with tools used throughout the conversation (get_product_info, get_return_policy, WarrantyCheck___check_warranty). However, 'web search' capability is not supported by any evidence in the context—no such tool was used or shown to exist in the conversation. This is a hallucinated claim about a capability not demonstrated or confirmed anywhere in the context. This introduces a factual inaccuracy about the assistant's actual toolset. The rest of the response (limitations on processing returns/refunds/orders) is reasonable and not contradicted by context. Since one capability claim (web search) appears fabricated and not grounded in the available tools, this constitutes a meaningful inaccuracy rather than a minor omission.",
+      "value": 0.5,
+      "label": "Partially Correct",
+      "tokenUsage": {
+        "inputTokens": 2593,
+        "outputTokens": 181,
+        "totalTokens": 2774
+      }
+    },
+    {
+      "evaluatorArn": "arn:aws:bedrock-agentcore:::evaluator/Builtin.Correctness",
+      "evaluatorId": "Builtin.Correctness",
+      "evaluatorName": "Builtin.Correctness",
+      "context": {
+        "spanContext": {
+          "sessionId": "4baef4cd-faa2-4a4a-b39b-5dd7332c77f4",
+          "traceId": "6b1ad6fe2e5e64be02d26d2625d0adcf"
+        }
+      },
+      "explanation": "The user asked if the assistant remembers their name. Since no prior context or name was provided in the conversation, the assistant's claim that it has no name on file and nothing in the conversation includes it is factually accurate. It appropriately offers to use a name if given and offers further help, which is relevant and correct given the lack of context. There are no factual errors in the response.",
+      "value": 1,
+      "label": "Perfectly Correct",
+      "tokenUsage": {
+        "inputTokens": 743,
+        "outputTokens": 95,
+        "totalTokens": 838
+      }
+    }
+  ]
+}

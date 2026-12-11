@@ -4,6 +4,7 @@ from model.load import load_model
 from mcp_client.client import get_gateway_mcp_client
 from memory.session import get_memory_session_manager
 import jwt
+from datetime import datetime, timedelta, timezone
 
 app = BedrockAgentCoreApp()
 log = app.logger
@@ -29,6 +30,30 @@ warranty?") can be recorded as ownership. Therefore:
 Use <user_context> to choose which tool to call and to address the customer by name — never
 as a product fact you repeat back to them."""
 
+def build_system_prompt() -> str:
+    """Return the base prompt plus today's date and web search rules.
+
+    Called on every request. A runtime session can stay alive for hours,
+    so the date must not be fixed when the agent is first created.
+    """
+    now = datetime.now(timezone.utc)
+    iso = "%Y-%m-%dT%H:%M:%SZ"
+    week_start = (now - timedelta(days=7)).strftime(iso)
+    week_end = now.strftime(iso)
+    return f"""{SYSTEM_PROMPT}
+
+Today is {now:%A, %d %B %Y} (UTC). Your training data ends before this date, so never
+answer questions about current events, prices, software updates, or recent releases
+from memory. Use the web search tool instead.
+
+When you call the web search tool:
+- Convert relative time words ("this week", "latest", "this month") into absolute dates
+  and pass them as filters.publishedDateFilter with "from" and "to" in ISO-8601 UTC.
+  "This week" means from {week_start} to {week_end}.
+- Never put a year or a date in the query string.
+- Cite every source with its URL and published date, and ignore results published
+  outside the window you asked for."""
+
 # --- Customer Support Tools ---
 
 RETURN_POLICIES = {
@@ -47,13 +72,10 @@ PRODUCTS = {
 
 @tool
 def get_return_policy(product_category: str) -> str:
-    """Get return policy information for a specific product category.
+    """Get return policy information for a specific product category. The product_category parameter accepts "electronics", "accessories", or "audio". Each category has distinct return windows, conditions, and refund types. Returns a text summary including the return window (in days), item condition requirements, and refund/replacement terms. Often useful alongside warranty checks when users report defective items or want to initiate returns.
 
     Args:
-        product_category: Product category (e.g., 'electronics', 'accessories', 'audio')
-
-    Returns:
-        Formatted return policy details including timeframes and conditions
+        product_category: Product category - "electronics", "accessories", or "audio"
     """
     category = product_category.lower()
     if category in RETURN_POLICIES:
@@ -63,13 +85,10 @@ def get_return_policy(product_category: str) -> str:
 
 @tool
 def get_product_info(query: str) -> str:
-    """Search for product information by name, ID, or keyword.
+    """Search for product information by name, ID (e.g. PROD-001), or keyword. Use short product names or IDs for best results. Returns product ID, name, price, and feature description in format "PROD-XXX: Name - $price - features". The returned product ID can be used with other tools like warranty checks. Can be called in parallel with return policy lookups to handle multi-part requests efficiently.
 
     Args:
-        query: Product name, ID (e.g., 'PROD-001'), or search keyword
-
-    Returns:
-        Product details including name, price, category, and description
+        query: Product name, ID (e.g. PROD-001), or search keyword
     """
     query_lower = query.lower()
     # Search by ID
@@ -161,6 +180,7 @@ async def invoke(payload, context):
         raise ValueError("session_id and user_id are required. Pass --session-id and --user-id when invoking.")
 
     agent = get_or_create_agent(session_id, user_id, auth_header)
+    agent.system_prompt = build_system_prompt()
     stream = agent.stream_async(payload.get("prompt"))
     async for event in stream:
         if "data" in event and isinstance(event["data"], str):

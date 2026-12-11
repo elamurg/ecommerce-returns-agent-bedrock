@@ -1,7 +1,7 @@
 [
   {
     "name": "check_warranty",
-    "description": "Check the warranty status of a product by its product ID (e.g. PROD-001). Returns warranty duration, status (active/expired), and expiration date.",
+    "description": "Check the warranty status of a product by its product ID. Returns product name, warranty duration (warranty_months), status (\"active\" or \"expired\"), and expiration date (YYYY-MM-DD format). The product_id parameter uses the format \"PROD-XXX\" (e.g., PROD-001). Can be called in parallel with other tools like get_return_policy or get_product_info to provide comprehensive support. Useful for defective item inquiries alongside return policy lookups.",
     "inputSchema": {
       "type": "object",
       "properties": {

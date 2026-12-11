@@ -17,8 +17,43 @@
   "knowledgeBases": [],
   "credentials": [],
   "evaluators": [],
-  "onlineEvalConfigs": [],
-  "agentCoreGateways": [],
+  "onlineEvalConfigs": [
+    {
+      "name": "customerSupportEval",
+      "agent": "ABTestRuntime",
+      "evaluators": [
+        "Builtin.GoalSuccessRate"
+      ],
+      "samplingRate": 100,
+      "enableOnCreate": true
+    }
+  ],
+  "agentCoreGateways": [
+    {
+      "name": "csGateway",
+      "protocolType": "None",
+      "targets": [
+        {
+          "name": "customer-support",
+          "targetType": "httpRuntime",
+          "httpRuntime": {
+            "runtime": "ABTestRuntime"
+          }
+        }
+      ],
+      "authorizerType": "CUSTOM_JWT",
+      "authorizerConfiguration": {
+        "customJwtAuthorizer": {
+          "discoveryUrl": "https://cognito-idp.us-west-2.amazonaws.com/us-west-2_O7nH6driT/.well-known/openid-configuration",
+          "allowedClients": [
+            "1g2mrqdhqm5338hrkrj8ctegen"
+          ]
+        }
+      },
+      "enableSemanticSearch": false,
+      "exceptionLevel": "NONE"
+    }
+  ],
   "policyEngines": [],
   "configBundles": [],
   "harnesses": []
